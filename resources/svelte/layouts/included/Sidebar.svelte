@@ -73,7 +73,7 @@
 </script>
 
 <Sidebar collapsible="icon">
-    <SidebarHeader>
+    <SidebarHeader class="app-sidebar-header">
         <SidebarMenu>
             <SidebarMenuItem>
                 <SidebarMenuButton size="lg" tooltip={appName}>

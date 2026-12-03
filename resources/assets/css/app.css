@@ -69,6 +69,7 @@
 @import './components/ui/typography.css';
 
 /** Layouts — app chrome and pages */
+@import './layouts/sidebar.css';
 @import './layouts/header.css';
 @import './layouts/dashboard.css';
 
