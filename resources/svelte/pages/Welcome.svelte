@@ -21,8 +21,12 @@
         let cancelled = false;
 
         import('@/assets/js/libs/terrain')
-            .then(({ renderTerrain }) => renderTerrain(canvas))
+            .then(({ renderTerrain }) => {
+                if (cancelled || !canvas) return;
+                return renderTerrain(canvas);
+            })
             .then((dispose) => {
+                if (!dispose) return;
                 if (cancelled) return dispose();
                 stop = dispose;
                 rendering = true;
@@ -52,7 +56,7 @@
         <a
             href={docs}
             target="_blank"
-            class="font-medium text-zinc-450 underline decoration-zinc-500/30 underline-offset-4 transition hover:decoration-zinc-500 text-[11px]"
+            class="font-medium text-zinc-400 underline decoration-zinc-500/30 underline-offset-4 transition hover:decoration-zinc-500 text-[11px]"
         >
             Documentation
         </a>
