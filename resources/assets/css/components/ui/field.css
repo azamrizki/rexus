@@ -13,16 +13,21 @@
         @apply data-[variant=label]:text-sm;
     }
 
+    /** Rexus: gap-4 between fields (shadcn: gap-7), the owner's "tight" form spacing */
     .ui-field-group {
-        @apply flex w-full flex-col gap-7 data-[slot=checkbox-group]:gap-3 [&>[data-slot=field-group]]:gap-4;
+        @apply flex w-full flex-col gap-4 data-[slot=checkbox-group]:gap-3 [&>[data-slot=field-group]]:gap-4;
     }
 
     .ui-field {
         @apply flex w-full gap-3 data-[invalid=true]:text-destructive;
 
         /** Orientations */
+        /**
+         * Rexus: gap-1.5 between a stacked label, control and description (shadcn: gap-3), the owner's
+         * "tight" form spacing. Side-by-side fields (checkbox + label) keep gap-3.
+         */
         &[data-orientation='vertical'] {
-            @apply flex-col [&>*]:w-full [&>.sr-only]:w-auto;
+            @apply flex-col gap-1.5 [&>*]:w-full [&>.sr-only]:w-auto;
         }
 
         &[data-orientation='horizontal'] {
@@ -32,7 +37,7 @@
         }
 
         &[data-orientation='responsive'] {
-            @apply flex-col @md/field-group:flex-row @md/field-group:items-center [&>*]:w-full @md/field-group:[&>*]:w-auto [&>.sr-only]:w-auto;
+            @apply flex-col gap-1.5 @md/field-group:flex-row @md/field-group:items-center @md/field-group:gap-3 [&>*]:w-full @md/field-group:[&>*]:w-auto [&>.sr-only]:w-auto;
             @apply @md/field-group:[&>[data-slot=field-label]]:flex-auto;
             @apply @md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px;
         }
