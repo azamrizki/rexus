@@ -6,6 +6,7 @@
 
     import { page } from '@inertiajs/svelte';
 
+    import { SidebarInset, SidebarProvider } from '@/svelte/components/ui/sidebar';
     import Sidebar from '@/svelte/layouts/included/Sidebar.svelte';
     import Topbar from '@/svelte/layouts/included/Topbar.svelte';
 
@@ -23,26 +24,17 @@
 
     /**
      * define variable
-     *
-     * `open` only matters below the lg breakpoint, where the sidebar is an off-canvas drawer.
      */
-    let open = $state(false);
-
     const appName = $derived(String(page.props.name ?? ''));
     const title = $derived(page.component);
 </script>
 
-<div class="app-shell">
-    <Sidebar {appName} {open} onnavigate={() => (open = false)} />
-
-    {#if open}
-        <button type="button" class="app-backdrop" aria-label="Close navigation" onclick={() => (open = false)}></button>
-    {/if}
-
-    <div class="app-main">
-        <Topbar {appName} {title} onmenu={() => (open = true)} />
-        <main class="app-content">
+<SidebarProvider>
+    <Sidebar {appName} />
+    <SidebarInset>
+        <Topbar {appName} {title} />
+        <div class="app-content">
             {@render children?.()}
-        </main>
-    </div>
-</div>
+        </div>
+    </SidebarInset>
+</SidebarProvider>

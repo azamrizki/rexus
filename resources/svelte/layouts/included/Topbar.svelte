@@ -7,6 +7,7 @@
     import { Button } from '@/svelte/components/ui/button';
     import { Icon } from '@/svelte/components/ui/icon';
     import { Separator } from '@/svelte/components/ui/separator';
+    import { SidebarTrigger } from '@/svelte/components/ui/sidebar';
     import { ToggleGroup, ToggleGroupItem } from '@/svelte/components/ui/toggle-group';
 
     /**
@@ -15,13 +16,12 @@
     interface Props {
         appName: string;
         title: string;
-        onmenu?: () => void;
     }
 
     /**
      * define props
      */
-    let { appName, title, onmenu }: Props = $props();
+    let { appName, title }: Props = $props();
 
     /**
      * define variable
@@ -59,9 +59,7 @@
 </script>
 
 <header class="app-header">
-    <Button variant="ghost" size="icon-sm" class="header-menu" aria-label="Open navigation" onclick={onmenu}>
-        <Icon name="menu" />
-    </Button>
+    <SidebarTrigger class="header-trigger" />
     <Separator orientation="vertical" class="header-divider" />
 
     <Breadcrumb>

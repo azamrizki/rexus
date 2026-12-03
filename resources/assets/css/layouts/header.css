@@ -1,19 +1,16 @@
 /**
- * Header — the sticky bar above the dashboard content (menu, breadcrumb, actions).
+ * Header — the sticky bar above the dashboard content (sidebar trigger, breadcrumb, actions).
+ * Like shadcn's sidebar-07 it shrinks from h-16 to h-12 while the sidebar is collapsed to icons.
  */
-.app-main {
-    @apply flex min-w-0 flex-1 flex-col;
-}
-
 .app-header {
-    @apply sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/60 lg:px-6;
+    @apply sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2 border-b bg-background/95 px-4 backdrop-blur transition-[width,height] ease-linear supports-[backdrop-filter]:bg-background/60 group-has-data-[collapsible=icon]/sidebar-wrapper:h-12;
 
-    .header-menu {
-        @apply -ml-1 lg:hidden;
+    .header-trigger {
+        @apply -ml-1;
     }
 
     .header-divider {
-        @apply mx-2 data-[orientation=vertical]:h-4 lg:hidden;
+        @apply mr-2 data-[orientation=vertical]:h-4;
     }
 
     .header-actions {
