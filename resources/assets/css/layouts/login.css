@@ -1,46 +1,56 @@
 /**
- * Login — shadcn's login-02 block mirrored: the photo fills the left half on large screens and the
- * form sits on the right. Same photos as the sidebar: "Holo" in light mode, "Chrome" in dark mode.
+ * Login — shadcn's login-04 block with the halves swapped: the picture sits on the left, the form on the
+ * right. Only the picture gets glass: a frosted pane carrying the brand floats on a sharp photo, while
+ * the form stays a solid card. Photos: "Holo" in light mode, "Ocean" in dark mode (Unsplash License,
+ * gOfXb8eW4g8 and rMRT4hF-Fsg).
  */
 .login {
-    @apply grid min-h-svh lg:grid-cols-2;
+    @apply flex min-h-svh flex-col items-center justify-center bg-muted p-6 md:p-10;
 
-    .login-photo {
-        @apply relative hidden bg-muted lg:block;
+    .login-wrap {
+        @apply flex w-full max-w-sm flex-col gap-6 md:max-w-4xl;
+    }
 
-        background: url('@/assets/images/sidebar-light.webp') center / cover no-repeat;
+    .login-card {
+        @apply overflow-hidden p-0;
+    }
+
+    .login-card-content {
+        @apply grid p-0 md:grid-cols-2;
+    }
+
+    .login-picture {
+        @apply relative hidden md:block;
+
+        background: url('@/assets/images/login-light.webp') center / cover no-repeat;
 
         .dark & {
-            background-image: url('@/assets/images/sidebar-dark.webp');
+            background-image: url('@/assets/images/login-dark.webp');
         }
     }
 
-    .login-panel {
-        @apply flex flex-col gap-4 p-6 md:p-10;
+    .login-pane {
+        @apply absolute inset-5 flex flex-col justify-end gap-1 rounded-xl border border-white/45 bg-card/35 p-5 text-foreground shadow-[0_8px_32px_rgb(0_0_0/12%),inset_0_1px_0_oklch(1_0_0/40%)] backdrop-blur-md backdrop-saturate-140 dark:border-white/18 dark:bg-card/40;
     }
 
-    .login-brand {
-        @apply flex justify-center gap-2 md:justify-start;
-
-        a {
-            @apply flex items-center gap-2 font-medium;
-        }
+    .login-pane-brand {
+        @apply flex items-center gap-2 text-lg font-semibold;
     }
 
-    .login-brand-logo {
-        @apply flex size-6 items-center justify-center rounded-md bg-primary text-primary-foreground;
+    .login-pane-logo {
+        @apply flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground;
     }
 
-    .login-body {
-        @apply flex flex-1 items-center justify-center;
+    .login-pane-tagline {
+        @apply text-sm text-foreground/75;
     }
 
     .login-form {
-        @apply flex w-full max-w-xs flex-col gap-6;
+        @apply p-6 md:p-8;
     }
 
     .login-heading {
-        @apply flex flex-col items-center gap-1 text-center;
+        @apply flex flex-col items-center gap-2 text-center;
     }
 
     .login-title {
@@ -48,18 +58,26 @@
     }
 
     .login-subtitle {
-        @apply text-sm text-balance text-muted-foreground;
+        @apply text-balance text-muted-foreground;
     }
 
     .login-forgot {
-        @apply ml-auto text-sm underline-offset-4 hover:underline;
+        @apply ml-auto text-sm underline-offset-2 hover:underline;
+    }
+
+    .login-separator [data-slot='field-separator-content'] {
+        @apply bg-card;
+    }
+
+    .login-social {
+        @apply grid grid-cols-3 gap-4;
     }
 
     .login-signup {
         @apply text-center;
+    }
 
-        a {
-            @apply underline underline-offset-4;
-        }
+    .login-terms {
+        @apply px-6 text-center;
     }
 }
