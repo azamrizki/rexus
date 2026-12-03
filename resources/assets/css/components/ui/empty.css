@@ -1,0 +1,37 @@
+/**
+ * Empty — shadcn/ui new-york-v4. The media variant comes from data-variant.
+ */
+@layer components {
+    .ui-empty {
+        @apply flex min-w-0 flex-1 flex-col items-center justify-center gap-6 rounded-lg border-dashed p-6 text-center text-balance md:p-12;
+    }
+
+    .ui-empty-header {
+        @apply flex max-w-sm flex-col items-center gap-2 text-center;
+    }
+
+    .ui-empty-icon {
+        @apply mb-2 flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0;
+
+        /** Variants */
+        &[data-variant='default'] {
+            @apply bg-transparent;
+        }
+
+        &[data-variant='icon'] {
+            @apply flex size-10 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground [&_svg:not([class*='size-'])]:size-6;
+        }
+    }
+
+    .ui-empty-title {
+        @apply text-lg font-medium tracking-tight;
+    }
+
+    .ui-empty-description {
+        @apply text-sm/relaxed text-muted-foreground [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary;
+    }
+
+    .ui-empty-content {
+        @apply flex w-full max-w-sm min-w-0 flex-col items-center gap-4 text-sm text-balance;
+    }
+}

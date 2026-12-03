@@ -1,0 +1,36 @@
+/**
+ * Header — the sticky bar above the dashboard content (menu, breadcrumb, actions).
+ */
+.app-main {
+    @apply flex min-w-0 flex-1 flex-col;
+}
+
+.app-header {
+    @apply sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/60 lg:px-6;
+
+    .header-menu {
+        @apply -ml-1 lg:hidden;
+    }
+
+    .header-divider {
+        @apply mx-2 data-[orientation=vertical]:h-4 lg:hidden;
+    }
+
+    .header-actions {
+        @apply ml-auto flex items-center gap-1;
+    }
+
+    /** The width switch only matters on screens wider than the container */
+    .header-layout {
+        @apply mr-1 hidden xl:flex;
+    }
+}
+
+.app-content {
+    @apply flex flex-1 flex-col;
+}
+
+/** Contained width (header toggle, saved in localStorage): the page sits centred in a 80rem column. */
+[data-layout='contained'] .app-content > * {
+    @apply mx-auto max-w-7xl;
+}
