@@ -8,7 +8,7 @@
     import { Marker, MarkerContent, MarkerIcon } from '@/svelte/components/ui/marker';
     import { Toaster, toast } from '@/svelte/components/ui/sonner';
 
-    import Portal from '@/svelte/components/primitive/Portal.svelte';
+    import Portal from '@/svelte/components/core/Portal.svelte';
 
     import { useSiteToaster } from '@/svelte/components/demo/sonner/siteToaster.svelte';
 

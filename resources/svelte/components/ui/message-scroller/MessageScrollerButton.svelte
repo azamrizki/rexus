@@ -4,10 +4,10 @@
      */
     import type { Snippet } from 'svelte';
     import type { HTMLButtonAttributes } from 'svelte/elements';
-    import type { MessageScrollerButtonDirection } from '@/svelte/components/primitive/message-scroller';
+    import type { MessageScrollerButtonDirection } from '@/svelte/components/core/message-scroller';
     import type { ButtonSize, ButtonVariant } from '@/svelte/components/ui/button';
 
-    import { getMessageScrollerContext } from '@/svelte/components/primitive/message-scroller';
+    import { getMessageScrollerContext } from '@/svelte/components/core/message-scroller';
     import { Button } from '@/svelte/components/ui/button';
     import { Icon } from '@/svelte/components/ui/icon';
 

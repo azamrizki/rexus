@@ -13,7 +13,7 @@
     import { usePresence } from '@/svelte/composables/usePresence.svelte';
     import { hideOthers, lockScroll } from '@/svelte/composables/useScrollLock';
 
-    import Portal from '@/svelte/components/primitive/Portal.svelte';
+    import Portal from '@/svelte/components/core/Portal.svelte';
 
     import { getPopoverContext } from './context';
 

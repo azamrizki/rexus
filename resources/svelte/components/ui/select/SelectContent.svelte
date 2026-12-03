@@ -10,7 +10,7 @@
 
     import { usePresence } from '@/svelte/composables/usePresence.svelte';
 
-    import Portal from '@/svelte/components/primitive/Portal.svelte';
+    import Portal from '@/svelte/components/core/Portal.svelte';
 
     import { getSelectContext, setSelectContentContext } from './context';
 

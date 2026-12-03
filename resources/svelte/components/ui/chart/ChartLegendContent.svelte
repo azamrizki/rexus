@@ -2,7 +2,7 @@
     /**
      * define import
      */
-    import type { LegendContentProps } from '@/svelte/components/primitive/chart';
+    import type { LegendContentProps } from '@/svelte/components/core/chart';
 
     import { Icon } from '@/svelte/components/ui/icon';
 

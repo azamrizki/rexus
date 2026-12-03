@@ -61,13 +61,13 @@ resources/
 │   ├── app.ts                 # Inertia client + SSR entry
 │   ├── components/
 │   │   ├── ui/<name>/         # one folder per ui component: its parts + index.ts barrel (card/Card.svelte, ...)
-│   │   ├── primitive/         # building blocks with no look of their own: Portal.svelte, ...
-│   │   ├── shared/            # app chrome: Sidebar.svelte, Topbar.svelte, Footer.svelte, ...
+│   │   ├── core/              # building blocks with no look of their own: Portal.svelte, ...
 │   │   ├── form/              # form controls
 │   │   ├── table/             # data table pieces
 │   │   └── <feature>/         # components used by one feature only (settings/, ...)
 │   ├── composables/           # useX.ts, or useX.svelte.ts when it uses runes
 │   ├── layouts/               # AppLayout.svelte, AuthLayout.svelte
+│   │   └── included/          # app chrome used by the layouts: Sidebar.svelte, Topbar.svelte, Footer.svelte, ...
 │   ├── pages/                 # Inertia pages; "settings/Profile" → pages/settings/Profile.svelte
 │   ├── stores/                # shared state: <name>.svelte.ts ($state classes + createContext)
 │   ├── types/                 # index.ts: shared types (PageProps, models)

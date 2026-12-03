@@ -6,7 +6,7 @@
     import type { HTMLAttributes } from 'svelte/elements';
 
     import { onDestroy } from 'svelte';
-    import { getMenuContext } from '@/svelte/components/primitive/menu';
+    import { getMenuContext } from '@/svelte/components/core/menu';
     import { composeEventHandlers, whenTouchOrPen } from '@/svelte/composables/useMenu.svelte';
 
     import { getContextMenuContext } from './context';

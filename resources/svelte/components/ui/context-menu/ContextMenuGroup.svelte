@@ -4,7 +4,7 @@
      */
     import type { ComponentProps } from 'svelte';
 
-    import { MenuGroup } from '@/svelte/components/primitive/menu';
+    import { MenuGroup } from '@/svelte/components/core/menu';
 
     /**
      * define types

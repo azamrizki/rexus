@@ -2,7 +2,7 @@
     /**
      * define import
      */
-    import type { TooltipContentProps, TooltipPayloadEntry } from '@/svelte/components/primitive/chart';
+    import type { TooltipContentProps, TooltipPayloadEntry } from '@/svelte/components/core/chart';
     import type { ChartTooltipFormatterProps } from './types';
     import type { Snippet } from 'svelte';
 

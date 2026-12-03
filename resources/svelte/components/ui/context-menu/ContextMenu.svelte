@@ -5,7 +5,7 @@
     import type { Snippet } from 'svelte';
     import type { Direction } from '@/svelte/components/ui/direction';
 
-    import { Menu } from '@/svelte/components/primitive/menu';
+    import { Menu } from '@/svelte/components/core/menu';
 
     import { setContextMenuContext } from './context';
 

@@ -1,5 +1,5 @@
 /**
- * Message scroller — shadcn/ui new-york-v4. The headless behaviour (components/primitive/message-scroller)
+ * Message scroller — shadcn/ui new-york-v4. The headless behaviour (components/core/message-scroller)
  * writes data-scrollable, data-autoscrolling and data-pending-scroll; the button gets data-active and
  * data-direction.
  */

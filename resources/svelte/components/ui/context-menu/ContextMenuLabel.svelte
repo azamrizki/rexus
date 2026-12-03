@@ -4,7 +4,7 @@
      */
     import type { ComponentProps } from 'svelte';
 
-    import { MenuLabel } from '@/svelte/components/primitive/menu';
+    import { MenuLabel } from '@/svelte/components/core/menu';
 
     /**
      * define types

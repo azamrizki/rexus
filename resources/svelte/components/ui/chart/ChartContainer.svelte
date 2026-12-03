@@ -6,7 +6,7 @@
     import type { Snippet } from 'svelte';
     import type { HTMLAttributes } from 'svelte/elements';
 
-    import { ResponsiveContainer } from '@/svelte/components/primitive/chart';
+    import { ResponsiveContainer } from '@/svelte/components/core/chart';
 
     import { setChartConfig } from './context';
 

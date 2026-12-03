@@ -17,7 +17,7 @@
     import { Toaster, toast } from '@/svelte/components/ui/sonner';
     import { Tooltip, TooltipContent, TooltipTrigger } from '@/svelte/components/ui/tooltip';
 
-    import Portal from '@/svelte/components/primitive/Portal.svelte';
+    import Portal from '@/svelte/components/core/Portal.svelte';
     import TranscriptRow from './parts/TranscriptRow.svelte';
 
     import { ScriptedChat } from './parts/chat.svelte';

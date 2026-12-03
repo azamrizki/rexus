@@ -8,13 +8,13 @@ export type {
     MessageScrollerScrollAlign,
     MessageScrollerScrollOptions,
     MessageScrollerVisibilityState,
-} from '@/svelte/components/primitive/message-scroller';
+} from '@/svelte/components/core/message-scroller';
 
 export {
     useMessageScroller,
     useMessageScrollerScrollable,
     useMessageScrollerVisibility,
-} from '@/svelte/components/primitive/message-scroller';
+} from '@/svelte/components/core/message-scroller';
 
 export { default as MessageScroller } from './MessageScroller.svelte';
 export { default as MessageScrollerButton } from './MessageScrollerButton.svelte';

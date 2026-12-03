@@ -4,7 +4,7 @@
      */
     import type { Snippet } from 'svelte';
 
-    import Portal from '@/svelte/components/primitive/Portal.svelte';
+    import Portal from '@/svelte/components/core/Portal.svelte';
 
     /**
      * define types

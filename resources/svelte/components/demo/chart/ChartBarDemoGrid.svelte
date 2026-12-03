@@ -4,7 +4,7 @@
      */
     import type { ChartConfig } from '@/svelte/components/ui/chart';
 
-    import { Bar, BarChart, CartesianGrid } from '@/svelte/components/primitive/chart';
+    import { Bar, BarChart, CartesianGrid } from '@/svelte/components/core/chart';
     import { ChartContainer } from '@/svelte/components/ui/chart';
 
     /**

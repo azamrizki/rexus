@@ -4,7 +4,7 @@
      */
     import type { ComponentProps } from 'svelte';
 
-    import { MenuSubTrigger } from '@/svelte/components/primitive/menu';
+    import { MenuSubTrigger } from '@/svelte/components/core/menu';
     import { Icon } from '@/svelte/components/ui/icon';
 
     /**

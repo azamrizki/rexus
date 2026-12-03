@@ -6,8 +6,8 @@
 
     import { page } from '@inertiajs/svelte';
 
-    import Sidebar from '@/svelte/components/shared/Sidebar.svelte';
-    import Topbar from '@/svelte/components/shared/Topbar.svelte';
+    import Sidebar from '@/svelte/layouts/included/Sidebar.svelte';
+    import Topbar from '@/svelte/layouts/included/Topbar.svelte';
 
     /**
      * define types

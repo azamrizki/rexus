@@ -5,7 +5,7 @@
     import type { ComponentProps } from 'svelte';
     import type { FocusOutsideEvent, PointerDownOutsideEvent } from '@/svelte/composables/useDismissableLayer.svelte';
 
-    import { MenuContent } from '@/svelte/components/primitive/menu';
+    import { MenuContent } from '@/svelte/components/core/menu';
     import { composeEventHandlers, menuCssVars, wrapArray } from '@/svelte/composables/useMenu.svelte';
 
     import { getMenubarContext, getMenubarMenuContext } from './context';

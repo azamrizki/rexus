@@ -50,10 +50,10 @@ export const demoGroups: DemoGroup[] = [...new Set(demoExamples.map((item) => it
 }));
 
 /**
- * Blocks are whole pages (blocks/<block-id>/Page.svelte, e.g. blocks/sidebar-07 → "sidebar-07"), loaded
+ * Blocks are whole pages (pages/demo/<block-id>/Page.svelte, e.g. pages/demo/sidebar-07 → "sidebar-07"), loaded
  * on demand so the component gallery doesn't pull every page in.
  */
-const blockModules = import.meta.glob<Component>('../blocks/*/Page.svelte', { import: 'default' });
+const blockModules = import.meta.glob<Component>('../../pages/demo/*/Page.svelte', { import: 'default' });
 
 export const blockExamples: BlockExample[] = Object.entries(blockModules)
     .map(([path, load]) => ({ id: path.split('/').at(-2) ?? path, load }))

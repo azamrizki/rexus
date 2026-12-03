@@ -2,7 +2,7 @@
     /**
      * define import
      */
-    import { Bar, BarChart, ResponsiveContainer } from '@/svelte/components/primitive/chart';
+    import { Bar, BarChart, ResponsiveContainer } from '@/svelte/components/core/chart';
     import { Button } from '@/svelte/components/ui/button';
     import { Drawer, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from '@/svelte/components/ui/drawer';
     import { Icon } from '@/svelte/components/ui/icon';
