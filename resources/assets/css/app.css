@@ -72,6 +72,8 @@
 @import './layouts/sidebar.css';
 @import './layouts/header.css';
 @import './layouts/dashboard.css';
+@import './layouts/demo.css';
+@import './layouts/login.css';
 
 @source '../../svelte';
 

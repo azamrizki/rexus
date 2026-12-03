@@ -4,7 +4,7 @@
      */
     import type { IconName } from '@/svelte/components/ui/icon';
 
-    import { demoGroups } from '@/svelte/components/demo/registry';
+    import { blockExamples, demoGroups } from '@/svelte/components/demo/registry';
     import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/svelte/components/ui/collapsible';
     import { Icon } from '@/svelte/components/ui/icon';
     import {
@@ -35,6 +35,18 @@
         icon: IconName;
     }
 
+    interface PageKind {
+        title: string;
+        icon: IconName;
+        prefix: string;
+    }
+
+    interface PageGroup {
+        title: string;
+        icon: IconName;
+        ids: string[];
+    }
+
     interface Props {
         appName: string;
     }
@@ -52,15 +64,31 @@
     /**
      * define variable
      *
-     * The platform entries jump to the dashboard's own sections; the component entries jump to
-     * each component's block in the gallery at the bottom of the dashboard.
+     * Dashboard is the app's own page at /. The demo entries jump to the sections of the demo dashboard
+     * at /demo and to each component's block in its gallery. The page entries open the full-page blocks
+     * in pages/demo on their own, grouped by kind.
      */
-    const platform: NavItem[] = [
-        { title: 'Overview', href: '#overview', icon: 'layout-dashboard' },
-        { title: 'Analytics', href: '#analytics', icon: 'chart-column' },
-        { title: 'Customers', href: '#customers', icon: 'users' },
-        { title: 'Settings', href: '#settings', icon: 'settings' },
+    const demo: NavItem[] = [
+        { title: 'Overview', href: '/demo#overview', icon: 'layout-dashboard' },
+        { title: 'Analytics', href: '/demo#analytics', icon: 'chart-column' },
+        { title: 'Customers', href: '/demo#customers', icon: 'users' },
+        { title: 'Settings', href: '/demo#settings', icon: 'settings' },
     ];
+
+    const blockIds = blockExamples.map((block) => block.id);
+
+    const pageKinds: PageKind[] = [
+        { title: 'Dashboard', icon: 'app-window', prefix: 'dashboard-' },
+        { title: 'Login', icon: 'lock', prefix: 'login-' },
+        { title: 'Signup', icon: 'user', prefix: 'signup-' },
+        { title: 'Sidebar', icon: 'panel-left', prefix: 'sidebar-' },
+        { title: 'Charts', icon: 'chart-pie', prefix: 'chart-' },
+    ];
+
+    const pageGroups: PageGroup[] = pageKinds.map(({ prefix, ...kind }) => ({
+        ...kind,
+        ids: blockIds.filter((id) => id.startsWith(prefix)),
+    }));
 
     const user = { name: 'shadcn', email: 'm@example.com', avatar: 'https://github.com/shadcn.png' };
 
@@ -97,7 +125,23 @@
         <SidebarGroup>
             <SidebarGroupLabel>Platform</SidebarGroupLabel>
             <SidebarMenu>
-                {#each platform as item (item.href)}
+                <SidebarMenuItem>
+                    <SidebarMenuButton tooltip="Dashboard">
+                        {#snippet child({ props })}
+                            <a href="/" {...props} onclick={navigate}>
+                                <Icon name="house" />
+                                <span>Dashboard</span>
+                            </a>
+                        {/snippet}
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+            </SidebarMenu>
+        </SidebarGroup>
+
+        <SidebarGroup>
+            <SidebarGroupLabel>Demo</SidebarGroupLabel>
+            <SidebarMenu>
+                {#each demo as item (item.href)}
                     <SidebarMenuItem>
                         <SidebarMenuButton tooltip={item.title}>
                             {#snippet child({ props })}
@@ -110,7 +154,7 @@
                     </SidebarMenuItem>
                 {/each}
 
-                <Collapsible defaultOpen class="group/collapsible">
+                <Collapsible class="group/collapsible">
                     {#snippet child({ props })}
                         <SidebarMenuItem {...props}>
                             <CollapsibleTrigger>
@@ -128,7 +172,7 @@
                                         <SidebarMenuSubItem>
                                             <SidebarMenuSubButton>
                                                 {#snippet child({ props })}
-                                                    <a href="#component-{group.name}" {...props} onclick={navigate}>
+                                                    <a href="/demo#component-{group.name}" {...props} onclick={navigate}>
                                                         <span class="capitalize">{group.name.replaceAll('-', ' ')}</span>
                                                     </a>
                                                 {/snippet}
@@ -140,6 +184,44 @@
                         </SidebarMenuItem>
                     {/snippet}
                 </Collapsible>
+            </SidebarMenu>
+        </SidebarGroup>
+
+        <SidebarGroup>
+            <SidebarGroupLabel>Pages</SidebarGroupLabel>
+            <SidebarMenu>
+                {#each pageGroups as group (group.title)}
+                    <Collapsible class="group/collapsible">
+                        {#snippet child({ props })}
+                            <SidebarMenuItem {...props}>
+                                <CollapsibleTrigger>
+                                    {#snippet child({ props })}
+                                        <SidebarMenuButton {...props} tooltip={group.title}>
+                                            <Icon name={group.icon} />
+                                            <span>{group.title}</span>
+                                            <Icon name="chevron-right" class="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+                                        </SidebarMenuButton>
+                                    {/snippet}
+                                </CollapsibleTrigger>
+                                <CollapsibleContent>
+                                    <SidebarMenuSub>
+                                        {#each group.ids as id (id)}
+                                            <SidebarMenuSubItem>
+                                                <SidebarMenuSubButton>
+                                                    {#snippet child({ props })}
+                                                        <a href="/components?example={id}" {...props} onclick={navigate}>
+                                                            <span class="capitalize">{id.replaceAll('-', ' ')}</span>
+                                                        </a>
+                                                    {/snippet}
+                                                </SidebarMenuSubButton>
+                                            </SidebarMenuSubItem>
+                                        {/each}
+                                    </SidebarMenuSub>
+                                </CollapsibleContent>
+                            </SidebarMenuItem>
+                        {/snippet}
+                    </Collapsible>
+                {/each}
             </SidebarMenu>
         </SidebarGroup>
     </SidebarContent>

@@ -1,0 +1,65 @@
+/**
+ * Login — shadcn's login-02 block mirrored: the photo fills the left half on large screens and the
+ * form sits on the right. Same photos as the sidebar: "Holo" in light mode, "Chrome" in dark mode.
+ */
+.login {
+    @apply grid min-h-svh lg:grid-cols-2;
+
+    .login-photo {
+        @apply relative hidden bg-muted lg:block;
+
+        background: url('@/assets/images/sidebar-light.webp') center / cover no-repeat;
+
+        .dark & {
+            background-image: url('@/assets/images/sidebar-dark.webp');
+        }
+    }
+
+    .login-panel {
+        @apply flex flex-col gap-4 p-6 md:p-10;
+    }
+
+    .login-brand {
+        @apply flex justify-center gap-2 md:justify-start;
+
+        a {
+            @apply flex items-center gap-2 font-medium;
+        }
+    }
+
+    .login-brand-logo {
+        @apply flex size-6 items-center justify-center rounded-md bg-primary text-primary-foreground;
+    }
+
+    .login-body {
+        @apply flex flex-1 items-center justify-center;
+    }
+
+    .login-form {
+        @apply flex w-full max-w-xs flex-col gap-6;
+    }
+
+    .login-heading {
+        @apply flex flex-col items-center gap-1 text-center;
+    }
+
+    .login-title {
+        @apply text-2xl font-bold;
+    }
+
+    .login-subtitle {
+        @apply text-sm text-balance text-muted-foreground;
+    }
+
+    .login-forgot {
+        @apply ml-auto text-sm underline-offset-4 hover:underline;
+    }
+
+    .login-signup {
+        @apply text-center;
+
+        a {
+            @apply underline underline-offset-4;
+        }
+    }
+}

@@ -10,7 +10,7 @@ The UI kit uses no component library: no shadcn-svelte, no bits-ui, no Radix por
 - **Frontend:** Inertia v3, Svelte 5 (runes), TypeScript, Tailwind CSS 4, Vite Plus.
 - **60 shadcn/ui components** in `resources/svelte/components/ui/`: accordion, dialog, dropdown-menu, select, combobox, calendar, carousel, chart, sidebar, sonner, table (with a data-table composable), the chat set (attachment, bubble, marker, message, message-scroller) and more. They keep shadcn's `data-slot` names, variants and Radix's `data-state` / ARIA attributes and keyboard interactions.
 - **Hand-written primitives** in `resources/svelte/components/core/`: portal, menu, a recharts-compatible chart engine built on `d3-scale` and `d3-shape`, and the message scroller. Overlay behaviour (positioning, focus trap, dismiss, scroll lock, presence) lives in `resources/svelte/composables/`.
-- **253 demos and 97 blocks** (dashboard, sidebars, login, signup, charts), browsable at `/` and `/components`.
+- **253 demos and 97 blocks** (dashboard, sidebars, login, signup, charts), browsable at `/demo` and `/components`.
 - **Icons** from lucide and Tabler, inlined in `ui/icon/icons.ts`, with no runtime dependency.
 - **Agent skills** in `.agents/skills/` and `AGENTS.md`, so AI coding agents follow the project's conventions.
 
@@ -41,9 +41,11 @@ By default `.env` points at a local PostgreSQL database named `laravel`. To use 
 
 | Route | Shows |
 | --- | --- |
-| `/` | dashboard with the gallery of every demo |
+| `/` | empty starter dashboard inside the app layout |
+| `/demo` | demo dashboard with the gallery of every demo |
 | `/components` | the component showcase; `/components?example=<id>` renders one example or block alone (`button-demo`, `sidebar-07`, ...) |
 | `/welcome` | the framework's welcome page |
+| `/auth/login` | login page (display only) |
 
 ## Using the components
 
