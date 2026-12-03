@@ -49,3 +49,4 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - `inertia-frontend` — Building Inertia v3 + Svelte 5 + TypeScript pages, forms, shared props, and Vite Plus assets.
 - `svelte-code-style` — Svelte 5+ version lock (nothing below Svelte 5), Svelte 5 best practices, and the folder structure, coding style, comments, and CSS rules. Load it for any change under `resources/`.
 - `ui-components` — The hand-written Svelte port of shadcn/ui new-york-v4 (no UI library): file layout, `data-slot`/`ui-*` class conventions, `@layer components` CSS, overlay primitives in `components/core/`, and demos.
+- `upstream-updates` — Bringing updates from the official Laravel for Rust repositories: the `laravel-rust` crate and the `laravel/rust` skeleton releases, mapped onto this project's Svelte layout.
