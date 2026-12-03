@@ -1,9 +1,10 @@
 /**
  * Empty — shadcn/ui new-york-v4. The media variant comes from data-variant.
+ * Rexus: tight spacing on purpose — gap-4 p-4 md:p-8, content gap-3 (shadcn: gap-6 p-6 md:p-12, gap-4).
  */
 @layer components {
     .ui-empty {
-        @apply flex min-w-0 flex-1 flex-col items-center justify-center gap-6 rounded-lg border-dashed p-6 text-center text-balance md:p-12;
+        @apply flex min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-lg border-dashed p-4 text-center text-balance md:p-8;
     }
 
     .ui-empty-header {
@@ -32,6 +33,6 @@
     }
 
     .ui-empty-content {
-        @apply flex w-full max-w-sm min-w-0 flex-col items-center gap-4 text-sm text-balance;
+        @apply flex w-full max-w-sm min-w-0 flex-col items-center gap-3 text-sm text-balance;
     }
 }

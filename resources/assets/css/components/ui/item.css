@@ -1,5 +1,6 @@
 /**
  * Item — shadcn/ui new-york-v4. Variant and size come from data-variant / data-size.
+ * Rexus: tight spacing on purpose — default p-3 gap-3, sm px-3 py-2 gap-2 (shadcn: p-4 gap-4, px-4 py-3 gap-2.5).
  */
 @layer components {
     .ui-item-group {
@@ -28,11 +29,11 @@
 
         /** Sizes */
         &[data-size='default'] {
-            @apply gap-4 p-4;
+            @apply gap-3 p-3;
         }
 
         &[data-size='sm'] {
-            @apply gap-2.5 px-4 py-3;
+            @apply gap-2 px-3 py-2;
         }
     }
 

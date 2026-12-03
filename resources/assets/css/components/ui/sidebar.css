@@ -1,6 +1,7 @@
 /**
  * Sidebar — shadcn/ui new-york-v4. The desktop sidebar's side, variant, state and collapsible mode sit on
  * the outer `.ui-sidebar` (a Tailwind `group`); its gap and container pick their classes from it.
+ * Rexus: tight spacing on purpose — groups px-2 py-1 with no content gap, so menu groups sit closer (shadcn: p-2, gap-2).
  */
 @layer components {
     .ui-sidebar-wrapper {
@@ -98,11 +99,11 @@
     }
 
     .ui-sidebar-content {
-        @apply flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden;
+        @apply flex min-h-0 flex-1 flex-col gap-0 overflow-auto group-data-[collapsible=icon]:overflow-hidden;
     }
 
     .ui-sidebar-group {
-        @apply relative flex w-full min-w-0 flex-col p-2;
+        @apply relative flex w-full min-w-0 flex-col px-2 py-1;
     }
 
     .ui-sidebar-group-label {
