@@ -48,4 +48,4 @@ Load the relevant skill under `.agents/skills/` when working on these areas:
 - `testing-laravel-rust-apps` — Writing feature tests, database/factory/seeder setup, faking subsystems, and testing jobs and scheduled code directly.
 - `inertia-frontend` — Building Inertia v3 + Svelte 5 + TypeScript pages, forms, shared props, and Vite Plus assets.
 - `svelte-code-style` — Svelte 5+ version lock (nothing below Svelte 5), Svelte 5 best practices, and the folder structure, coding style, comments, and CSS rules. Load it for any change under `resources/`.
-- `ui-components` — The hand-written Svelte port of shadcn/ui new-york-v4 (no UI library): file layout, `data-slot`/`ui-*` class conventions, `@layer components` CSS, demos, and the pixel comparison against ui.shadcn.com.
+- `ui-components` — The hand-written Svelte port of shadcn/ui new-york-v4 (no UI library): file layout, `data-slot`/`ui-*` class conventions, `@layer components` CSS, overlay primitives in `components/core/`, and demos.

@@ -16,8 +16,8 @@
 .env
 /.cargo/config.local.toml
 
-# Design mockups
-/.mokeup
+# tmp developing
+/.data
 
-# Port tooling output (scripts/ui-port)
+# Tool scratch output (scripts/icons.mjs)
 /.cache

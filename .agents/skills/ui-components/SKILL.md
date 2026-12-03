@@ -1,6 +1,6 @@
 ---
 name: ui-components
-description: Rules for the hand-written Svelte 5 port of shadcn/ui (new-york-v4 style) under resources/svelte/components/ui/, its CSS under resources/assets/css/components/ui/, its demos under resources/svelte/components/demo/, and the pixel comparison against ui.shadcn.com. Use when adding, changing, or reviewing any ui component, demo, or icon.
+description: Rules for the hand-written Svelte 5 port of shadcn/ui (new-york-v4 style) under resources/svelte/components/ui/, its CSS under resources/assets/css/components/ui/, and its demos under resources/svelte/components/demo/ and resources/svelte/pages/demo/. Use when adding, changing, or reviewing any ui component, demo, or icon.
 ---
 
 # UI components (shadcn/ui new-york-v4 → Svelte 5, no UI library)
@@ -11,11 +11,10 @@ Also follow `svelte-code-style` (Svelte 5 runes, folder/comment/import style). W
 
 ## Reference material
 
-- **Sources (React):** `.cache/ui-port/shadcn-ref/new-york-v4/ui/<name>.tsx` (component) and `.../examples/<example-id>.tsx` (demo), downloaded by `node scripts/ui-port/shadcn-ref.mjs` (see Port tooling). `meta.json` lists dependencies. These are the truth for class strings, DOM structure, `data-slot` names and defaults.
+- **Sources (React):** `https://ui.shadcn.com/r/styles/new-york-v4/<name>.json` (component, example or block; the files' code is in `files[].content`, dependencies in `dependencies` / `registryDependencies`). These are the truth for class strings, DOM structure, `data-slot` names and defaults.
 - **Behaviour:** the component is built on a Radix primitive (`radix-ui`). Reproduce Radix's DOM attributes (`data-state`, `data-orientation`, `data-disabled`, `data-side`, `aria-*`, roles) and its keyboard interactions. Radix docs: `https://www.radix-ui.com/primitives/docs/components/<name>` (keyboard tables); WAI-ARIA APG patterns where Radix follows them.
 - **Visual reference:** `https://ui.shadcn.com/view/new-york-v4/<example-id>` renders the React example (or block) alone.
-- **Blocks** (`registry:block`: dashboard-01, sidebar-*, login-*, signup-*, chart-*): every file of a block is in `.cache/ui-port/shadcn-ref/new-york-v4/blocks/<block-id>/`.
-- **Chat set** (attachment, bubble, marker, message, message-scroller): the components are in `new-york-v4/ui/`, but their examples exist only in the docs, written for another style: `.cache/ui-port/shadcn-ref/github/examples/<id>.tsx`. Port the markup and use our new-york-v4 components for its imports. There is no `/view/new-york-v4/<id>` page for them, so they cannot be pixel-compared: check them against the class strings and DOM of the sources instead. The headless `@shadcn/react` scroller that `message-scroller` wraps is in `.cache/ui-port/shadcn-ref/github/message-scroller/`.
+- **Chat set** (attachment, bubble, marker, message, message-scroller): the components are in new-york-v4, but their examples exist only in the docs, written for another style: `apps/v4/examples/radix/<id>.tsx` in github.com/shadcn-ui/ui. There is no `/view/new-york-v4/<id>` page for them: check them against the class strings and DOM of the sources. The headless `@shadcn/react` scroller that `message-scroller` wraps is `packages/react/src/message-scroller/` in the same repository.
 
 ## File layout
 
@@ -25,17 +24,16 @@ resources/svelte/components/ui/<name>/       one folder per shadcn component (ke
 └── index.ts                                  barrel: export { default as CardHeader } from './CardHeader.svelte';
 resources/assets/css/components/ui/<name>.css one CSS file per component (already imported by app.css)
 resources/svelte/components/demo/<name>/<PascalExampleId>.svelte   button-demo → button/ButtonDemo.svelte
-resources/svelte/components/blocks/<block-id>/Page.svelte            a block's page.tsx (sidebar-07 → blocks/sidebar-07/Page.svelte),
+resources/svelte/pages/demo/<block-id>/Page.svelte                  a block's page.tsx (sidebar-07 → pages/demo/sidebar-07/Page.svelte),
                                               with its other files next to it in PascalCase (AppSidebar.svelte, NavMain.svelte, data.ts)
 resources/svelte/composables/                 shared behaviour (runes) used by several components
 ```
 
-- Demos and blocks are picked up automatically by `components/demo/registry.ts` (blocks load lazily), so `/components?example=<id>` and the comparison harness find them without any registration.
+- Demos and blocks are picked up automatically by `components/demo/registry.ts` (blocks load lazily), so `/components?example=<id>` finds them without any registration.
 - Static files a source references by absolute path (`/avatars/shadcn.jpg`, `/placeholder.svg`) are served from `public/` with the same path.
 
 - Types shared by a component's parts or its consumers (variants, sizes, states) live in `<name>/types.ts` and are re-exported from `index.ts`. Never `export type` from a `<script module>` block: the type-aware linter (`vp lint`) cannot read `.svelte` module exports.
 - Part names mirror the shadcn exports (`CardHeader`, `AccordionTrigger`, `ToggleGroupItem`). Import from the barrel: `import { Card, CardHeader } from '@/svelte/components/ui/card';`.
-- When several agents port components in parallel, each touches only its own components: never edit `app.css`, `Showcase.svelte`, `pages/components/Index.svelte`, or another component's folder unless your task includes it.
 
 ## Markup rules
 
@@ -44,7 +42,7 @@ resources/svelte/composables/                 shared behaviour (runes) used by s
 - Variants and sizes are data attributes, exactly like shadcn new-york-v4 sets them: `data-variant={variant}`, `data-size={size}`. CSS selects them with `&[data-variant='outline']`.
 - Behaviour state goes in Radix's attributes (`data-state="open|closed|checked|unchecked|active|inactive|on|off"`, `data-orientation`, `data-disabled=""` when disabled), because the class strings target them.
 - Tailwind group/peer markers (`group`, `group/switch`, `peer`, `@container/card-header` when it is a container *name* on the element) are **markup**, not CSS: put them in the class array next to `ui-*`, since `@apply group` is not allowed.
-- Icons: `import { Icon } from '@/svelte/components/ui/icon';` then `<Icon name="chevron-down" />` (lucide kebab-case names; Tabler ones as `tabler:<name>`, Tabler's filled set as `tabler:<name>-filled`). It renders the same `<svg class="lucide lucide-…">` as lucide-react, so `[&_svg:not([class*='size-'])]:size-4` still works. All icons used by the new-york-v4 sources, examples and blocks and by the chat-set examples are already in `icons.ts`. If one is missing, add it with `node scripts/ui-port/icons.mjs <Name>...` (it rewrites `icons.ts`; when agents work in parallel, report the missing icon instead of running it). Names follow the latest lucide release; the artwork is lucide 0.474.0, the version ui.shadcn.com pins.
+- Icons: `import { Icon } from '@/svelte/components/ui/icon';` then `<Icon name="chevron-down" />` (lucide kebab-case names; Tabler ones as `tabler:<name>`, Tabler's filled set as `tabler:<name>-filled`). It renders the same `<svg class="lucide lucide-…">` as lucide-react, so `[&_svg:not([class*='size-'])]:size-4` still works. All icons used by the new-york-v4 sources, examples and blocks and by the chat-set examples are already in `icons.ts`. If one is missing, add it with `node scripts/icons.mjs <Name>...` (it rewrites `icons.ts`; when agents work in parallel, report the missing icon instead of running it). Names follow the latest lucide release; the artwork is lucide 0.474.0, the version ui.shadcn.com pins.
 
 ## Component API rules
 
@@ -62,7 +60,7 @@ Overlays are built from shared, hand-written equivalents of Radix's internals. U
 
 | Need | Use | Radix equivalent |
 | --- | --- | --- |
-| Render at the end of `<body>` | `components/primitive/Portal.svelte` (`<Portal>…</Portal>`, keeps contexts) | Portal |
+| Render at the end of `<body>` | `components/core/Portal.svelte` (`<Portal>…</Portal>`, keeps contexts) | Portal |
 | Exit animations | `usePresence(() => forceMount \|\| open)`, `{#if presence.isPresent}`, `{@attach presence.attach}` | Presence |
 | Escape / outside click / outside focus | `{@attach dismissableLayer(() => ({ onDismiss, onEscapeKeyDown, onPointerDownOutside, onFocusOutside, onInteractOutside, disableOutsidePointerEvents, branches }))}` (`composables/useDismissableLayer.svelte.ts`) | DismissableLayer |
 | Focus trap, auto focus, focus return | `{@attach focusScope(() => ({ trapped, loop, onMountAutoFocus, onUnmountAutoFocus }))}` + `onMount(() => useFocusGuards())`; helpers `focus()`, `getTabbables()` (`composables/useFocusScope.svelte.ts`) | FocusScope, FocusGuards |
@@ -84,7 +82,7 @@ Positioned content (popover, tooltip, hover-card, menus, select popper mode) ren
 - A trigger with a `child` snippet must still register its element: put an attachment in the props it hands to the child, `[createAttachmentKey()]: track` (see `PopoverTrigger.svelte`); `Button` spreads it onto its element.
 - Attach `dismissableLayer` **before** `focusScope` on the same element (Radix's effect order): the focus scope's mount auto-focus must find the new layer already registered, or a parent non-modal layer sees "focus outside" and closes.
 - Create a trigger's attachment key once (`const trackKey = createAttachmentKey();` outside `$derived`), so the attachment isn't torn down and re-run on every state change.
-- Every overlay depends on the shared primitives: fix a bug or add a missing option in the primitive itself, not in a local copy, and re-run the comparisons of the overlays that use it. When agents work in parallel, only the one coordinating them edits the primitives: describe the problem and the change you need in your report, and work around it locally only if you are blocked.
+- Every overlay depends on the shared primitives: fix a bug or add a missing option in the primitive itself, not in a local copy, and check every overlay that uses it.
 
 ## CSS rules
 
@@ -112,27 +110,13 @@ Positioned content (popover, tooltip, hover-card, menus, select popper mode) ren
 
 ## Demos
 
-- Port **every** new-york-v4 example of your components (`ls .cache/ui-port/shadcn-ref/new-york-v4/examples | grep '^<name>-'`), one Svelte file each, keeping the example's markup and utility classes as-is (demos are allowed inline utilities: they mirror shadcn's example code 1:1).
+- Port **every** new-york-v4 example of a new component (the `registry:example` items whose name starts with `<name>-`), one Svelte file each, keeping the example's markup and utility classes as-is (demos are allowed inline utilities: they mirror shadcn's example code 1:1).
 - Example code that uses `next/link` uses `<a href>`. Data that React keeps in `useState` becomes `$state`.
 - An example that depends on a component that doesn't exist yet in `resources/svelte/components/ui/` is **skipped**: list it in your report with the missing component.
 - Form examples built on react-hook-form / tanstack-form / formisch / zod (`form-*`) are out of scope.
 
-## Port tooling (port phase only)
-
-`scripts/ui-port/` holds the tools for porting and verifying components against ui.shadcn.com. They exist only while the kit is being ported: once it is done, delete `scripts/ui-port/` and `.cache/ui-port/` together with this section and the steps that use them (reference sources, icon generator, step 2 of Verification).
-
-- Prerequisites: Node (the version in `package.json` `engines`) with `pnpm install` done, Chrome or Chromium (found on `PATH` as `google-chrome`, `chromium` or `chrome`, or set `CHROME_PATH`), and network access to ui.shadcn.com and the npm registry.
-- Run them from anywhere: they resolve the project from their own location. Output goes to `.cache/ui-port/` (gitignored).
-
-| Script | Does |
-| --- | --- |
-| `node scripts/ui-port/shadcn-ref.mjs` | downloads the new-york-v4 component and example sources into `.cache/ui-port/shadcn-ref/new-york-v4/` |
-| `node scripts/ui-port/compare.mjs [options] <example-id>... \| --all` | screenshots reference and port side by side (see Verification); `--theme light\|dark\|both`, `--width N`, `--full`, `--tag`, `--action`, `--probe` |
-| `node scripts/ui-port/icons.mjs <Name>...` | adds lucide (or `tabler:<name>`) icons to `ui/icon/icons.ts` |
-
 ## Verification (required before you report done)
 
 1. `pnpm run types:check` and `pnpm run check` (vp lint + format; `vp fmt <files>` fixes formatting): zero errors and zero warnings. Run them from the project root.
-2. `node scripts/ui-port/compare.mjs <example-id>...`: compares each example against `ui.shadcn.com/view/new-york-v4/<id>` in light and dark. It prints `diff_pct` and writes `.cache/ui-port/compare/<id>-<theme>.png` as `[reference | ours | diff in red]`. Read the PNG when a diff isn't ~0. Target **< 0.5%**. Anything above has to be explained (font antialiasing, a caret, a random value, live data such as dates) or fixed.
-   Overlays must also be compared **open**: `--tag open --action 'click:text=Open'` (steps: `click:`, `rightclick:`, `hover:`, `focus:`, `key:<Key>`, `type:<text>`, `wait:<ms>`; targets are CSS selectors or `text=<exact text>`; repeat `--action` for several steps). The reference's `asChild` triggers carry no `data-slot`, so target them with `text=`. Blocks are whole pages: compare them with `--full` (the whole viewport, or the whole scroll height), at the default width and at `--width 1440`. Use the same steps for both sides; check behaviour (focus target, state after Escape, keyboard navigation) with `--probe '<js expression>'`, which prints its JSON result on the reference and on ours.
+2. Open `/components?example=<example-id>` next to `https://ui.shadcn.com/view/new-york-v4/<example-id>` in light and dark and check they look and behave the same, overlays open as well as closed, blocks at a narrow and a wide viewport.
 3. When several agents work in the same checkout, do **not** run `pnpm run build` (they share `public/build`). Do not commit unless asked.
